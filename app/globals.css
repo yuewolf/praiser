@@ -20,3 +20,8 @@ body {
 .font-serif {
   font-family: var(--font-playfair), serif;
 }
+
+/* Fix html2canvas text alignment issue - scoped to PraiseCard only */
+img {
+  display: initial;
+}
