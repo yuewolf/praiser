@@ -63,7 +63,44 @@ export function PraiseGenerator() {
     };
 
     const handleShare = async () => {
-        if (navigator.share && praise) {
+        if (!praise) return;
+
+        // Try to share the IMAGE first
+        if (cardRef.current && navigator.canShare && navigator.share) {
+            try {
+                // 1. Generate Image Blob
+                const canvas = await html2canvas(cardRef.current, {
+                    backgroundColor: null,
+                    scale: 2,
+                });
+
+                const blob = await new Promise<Blob | null>(resolve =>
+                    canvas.toBlob(resolve, 'image/png')
+                );
+
+                if (blob) {
+                    const file = new File([blob], 'praise.png', { type: 'image/png' });
+                    const shareData = {
+                        files: [file],
+                        title: t.shareTitle,
+                        text: praise,
+                        // Remove URL to prioritize image sharing on some platforms,
+                        // or keep it if you want both. Usually removing URL makes image the hero.
+                    };
+
+                    // 2. Check if we can share this file
+                    if (navigator.canShare(shareData)) {
+                        await navigator.share(shareData);
+                        return; // Success!
+                    }
+                }
+            } catch (err) {
+                console.warn('Image sharing failed, falling back to text/url', err);
+            }
+        }
+
+        // Fallback: Share Text + URL
+        if (navigator.share) {
             try {
                 await navigator.share({
                     title: t.shareTitle,
@@ -74,10 +111,9 @@ export function PraiseGenerator() {
                 console.log('Error sharing', err);
             }
         } else {
-            if (praise) {
-                navigator.clipboard.writeText(praise);
-                alert(t.copySuccess);
-            }
+            // Copy to clipboard fallback
+            navigator.clipboard.writeText(praise);
+            alert(t.copySuccess);
         }
     };
 

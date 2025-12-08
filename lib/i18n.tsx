@@ -17,6 +17,7 @@ type Dictionary = {
     error: string;
     copySuccess: string;
     shareTitle: string;
+    appTitle: string; // Dynamic Page Title
     label: string; // Native name of the language
 };
 
@@ -34,7 +35,8 @@ const dictionaries: Record<Language, Dictionary> = {
         loading: "Thinking...",
         error: "Something went wrong.",
         copySuccess: "Praise copied to clipboard!",
-        shareTitle: "Praiser.ai - Instant Praise"
+        shareTitle: "Praiser.ai - Instant Praise",
+        appTitle: "Praiser.ai - Instant Praise Generator"
     },
     zh: {
         label: "简体中文",
@@ -49,7 +51,8 @@ const dictionaries: Record<Language, Dictionary> = {
         loading: "思考中...",
         error: "出错了，请检查配置。",
         copySuccess: "夸赞已复制到剪贴板！",
-        shareTitle: "Praiser.ai - 夸夸生成器"
+        shareTitle: "Praiser.ai - 夸夸生成器",
+        appTitle: "Praiser.ai - 瞬间夸夸生成器"
     },
     'zh-TW': {
         label: "繁體中文",
@@ -64,7 +67,8 @@ const dictionaries: Record<Language, Dictionary> = {
         loading: "思考中...",
         error: "出錯了，請檢查配置。",
         copySuccess: "誇讚已複製到剪貼板！",
-        shareTitle: "Praiser.ai - 誇誇生成器"
+        shareTitle: "Praiser.ai - 誇誇生成器",
+        appTitle: "Praiser.ai - 瞬間誇誇生成器"
     },
     fr: {
         label: "Français",
@@ -79,7 +83,8 @@ const dictionaries: Record<Language, Dictionary> = {
         loading: "Réflexion...",
         error: "Une erreur est survenue.",
         copySuccess: "Copié dans le presse-papier !",
-        shareTitle: "Praiser.ai - Louanges Instantanées"
+        shareTitle: "Praiser.ai - Louanges Instantanées",
+        appTitle: "Praiser.ai - Générateur de Louanges"
     },
     de: {
         label: "Deutsch",
@@ -94,7 +99,8 @@ const dictionaries: Record<Language, Dictionary> = {
         loading: "Nachdenken...",
         error: "Etwas ist schief gelaufen.",
         copySuccess: "In die Zwischenablage kopiert!",
-        shareTitle: "Praiser.ai - Sofortiges Lob"
+        shareTitle: "Praiser.ai - Sofortiges Lob",
+        appTitle: "Praiser.ai - Sofortiger Lobgenerator"
     },
     ja: {
         label: "日本語",
@@ -109,7 +115,8 @@ const dictionaries: Record<Language, Dictionary> = {
         loading: "思考中...",
         error: "エラーが発生しました。",
         copySuccess: "クリップボードにコピーしました！",
-        shareTitle: "Praiser.ai - 褒め言葉ジェネレーター"
+        shareTitle: "Praiser.ai - 褒め言葉ジェネレーター",
+        appTitle: "Praiser.ai - 褒め言葉ジェネレーター"
     },
     es: {
         label: "Español",
@@ -124,7 +131,8 @@ const dictionaries: Record<Language, Dictionary> = {
         loading: "Pensando...",
         error: "Algo salió mal.",
         copySuccess: "¡Copiado al portapapeles!",
-        shareTitle: "Praiser.ai - Elogios Instantáneos"
+        shareTitle: "Praiser.ai - Elogios Instantáneos",
+        appTitle: "Praiser.ai - Generador de Elogios"
     },
     pt: {
         label: "Português",
@@ -139,7 +147,8 @@ const dictionaries: Record<Language, Dictionary> = {
         loading: "Pensando...",
         error: "Algo deu errado.",
         copySuccess: "Copiado para a área de transferência!",
-        shareTitle: "Praiser.ai - Elogios Instantâneos"
+        shareTitle: "Praiser.ai - Elogios Instantâneos",
+        appTitle: "Praiser.ai - Gerador de Elogios"
     },
     nl: {
         label: "Nederlands",
@@ -154,7 +163,8 @@ const dictionaries: Record<Language, Dictionary> = {
         loading: "Denken...",
         error: "Er is iets misgegaan.",
         copySuccess: "Gekopieerd naar klembord!",
-        shareTitle: "Praiser.ai - Directe Lof"
+        shareTitle: "Praiser.ai - Directe Lof",
+        appTitle: "Praiser.ai - Lof Generator"
     },
     ru: {
         label: "Русский",
@@ -169,7 +179,8 @@ const dictionaries: Record<Language, Dictionary> = {
         loading: "Думаю...",
         error: "Что-то пошло не так.",
         copySuccess: "Скопировано в буфер обмена!",
-        shareTitle: "Praiser.ai - Генератор Похвалы"
+        shareTitle: "Praiser.ai - Генератор Похвалы",
+        appTitle: "Praiser.ai - Генератор Похвалы"
     },
     ar: {
         label: "العربية",
@@ -184,7 +195,8 @@ const dictionaries: Record<Language, Dictionary> = {
         loading: "جاري التفكير...",
         error: "حدث خطأ ما.",
         copySuccess: "تم النسخ إلى الحافظة!",
-        shareTitle: "Praiser.ai - ثناء فوري"
+        shareTitle: "Praiser.ai - ثناء فوري",
+        appTitle: "Praiser.ai - مولد الثناء"
     },
     it: {
         label: "Italiano",
@@ -199,7 +211,8 @@ const dictionaries: Record<Language, Dictionary> = {
         loading: "Pensando...",
         error: "Qualcosa è andato storto.",
         copySuccess: "Copiato negli appunti!",
-        shareTitle: "Praiser.ai - Lodi Istantanee"
+        shareTitle: "Praiser.ai - Lodi Istantanee",
+        appTitle: "Praiser.ai - Generatore di Lodi"
     },
     ko: {
         label: "한국어",
@@ -214,7 +227,8 @@ const dictionaries: Record<Language, Dictionary> = {
         loading: "생각 중...",
         error: "문제가 발생했습니다.",
         copySuccess: "클립보드에 복사되었습니다!",
-        shareTitle: "Praiser.ai - 즉석 칭찬 생성기"
+        shareTitle: "Praiser.ai - 즉석 칭찬 생성기",
+        appTitle: "Praiser.ai - 자동 칭찬 생성기"
     }
 };
 
@@ -229,6 +243,13 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
     const [language, setLanguage] = useState<Language>('zh');
+
+    // Dynamic Title Update
+    useEffect(() => {
+        if (dictionaries[language]?.appTitle) {
+            document.title = dictionaries[language].appTitle;
+        }
+    }, [language]);
 
     useEffect(() => {
         const browserLang = navigator.language.toLowerCase();
