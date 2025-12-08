@@ -1,5 +1,6 @@
 "use client";
 
+import Link from 'next/link';
 import { Sparkles, Globe, ChevronDown, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useLanguage } from '@/lib/i18n';
@@ -25,14 +26,14 @@ export function Header({ className }: { className?: string }) {
 
     return (
         <header className={cn("w-full py-4 px-4 flex items-center justify-between border-b border-black/5 bg-white/50 backdrop-blur-sm sticky top-0 z-50", className)}>
-            <div className="flex items-center gap-2">
+            <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer">
                 <div className="p-1.5 bg-gradient-to-tr from-orange-400 to-pink-500 rounded-lg shadow-sm">
                     <Sparkles className="w-4 h-4 text-white" />
                 </div>
                 <h1 className="text-lg font-bold text-gray-800 tracking-tight">
-                    Praiser.ai
+                    Praiser
                 </h1>
-            </div>
+            </Link>
             <div className="flex items-center gap-4">
 
                 {/* Custom Language Dropdown */}
