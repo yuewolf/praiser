@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Praiser.ai
 
-## Getting Started
+## 项目说明
 
-First, run the development server:
+`praiser.ai` 是一个 **即时的、风趣的、诗意化的"万物皆可夸"的生成器。**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+**永远只输出一句精练的"夸赞金句"。**
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+页面内容分两部分：
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+导航 - 位于上方，左侧为文字LOGO，右侧预留
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+主体 - 默认是一个输入框，用户输入内容，点生成。生成后，显示“金句”卡片，卡片下方有下载、分享按钮，还有“再来一次”，可回到首页。
 
-## Learn More
+### 核心功能
 
-To learn more about Next.js, take a look at the following resources:
+1. 输入框（用户输入内容）
+2. 输出一句"精练夸赞金句"
+3. 生成卡片，可供下载、分享
+4. 保持扩展性
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 技术框架
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+* 前端：Next.js 14 (App Router)
+* UI：Tailwind CSS
+* 语言：TypeScript
+* 部署：Vercel
+* 数据库：Supabase（预留）
+* 卡片生成：html2canvas (HTML → Canvas)
 
-## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 功能说明
+
+### 1. 输入与生成
+
+用户输入任意内容，点击"生成夸赞金句"按钮，系统会生成一句精练的、富有诗意的夸赞。
+
+### 2. 卡片生成
+
+生成的夸赞会自动显示为精美的卡片格式，用户可以：
+- 下载卡片为 PNG 图片
+- 分享卡片（支持 Web Share API）
+
+### 3. 灵活的配置系统
+
+- 所有 AI 参数，统一通过环境变量配置
+- 支持多种 AI 提供商（OpenAI、Anthropic、自定义）
+- 提示词、模型、参数均可自定义
+- 无需修改代码即可切换配置
+
+### 4. 扩展性
+
+- 支持集成真实的 AI API（OpenAI、Claude 等）
+- 支持使用 Supabase 存储历史记录
+- 组件化设计，易于扩展新功能
+
+## 运行项目
+
+1. **安装依赖**
+   ```bash
+   npm install
+   ```
+
+2. **配置环境变量**
+   复制 `.env.example` 为 `.env.local`，并填入你的 API Key。
+   ```bash
+   cp .env.example .env.local
+   ```
+
+3. **启动开发服务器**
+   ```bash
+   npm run dev
+   ```
+
+   打开 [http://localhost:3000](http://localhost:3000) 即可访问。
+
+
+
+## 部署到 Vercel
+
+
+
+## License
+
+MIT
+
