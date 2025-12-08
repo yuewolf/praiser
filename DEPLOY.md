@@ -21,8 +21,11 @@ npm start
 最简单的部署方式是使用 [Vercel](https://vercel.com)。
 
 1.  **将代码推送到 GitHub**。
+git remote add origin https://github.com/yuewolf/praiser.git
+git branch -M main
+git push -u origin main
 2.  进入 [Vercel Dashboard](https://vercel.com/dashboard) 点击 **"Add New..."** -> **"Project"**。
-3.  导入您的 `praiser-ai` 仓库。
+3.  导入您的 `praiser` 仓库。
 4.  **配置环境变量**：
     *   Vercel 会要求输入环境变量。您必须添加以下变量（从您的 `.env.local` 复制）：
         *   `AI_API_KEY`
