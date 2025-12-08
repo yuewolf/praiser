@@ -33,7 +33,10 @@ export const PraiseCard = forwardRef<HTMLDivElement, PraiseCardProps>(({ praise,
                     </div>
                 )}
 
-                <Quote className="w-8 h-8 text-orange-300 opacity-80 rotate-180" />
+                {/* Replaced Icon with Text for better html2canvas compatibility */}
+                <span className="text-6xl text-orange-300 opacity-60 font-serif leading-none h-8 mb-4">
+                    &ldquo;
+                </span>
 
                 <p className="text-2xl md:text-3xl font-serif leading-relaxed text-gray-800">
                     {praise}
